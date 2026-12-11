@@ -70,6 +70,38 @@ function mapearDocumento(
   };
 }
 
+// O filtro `.in()` vai na URL. Com centenas de ids ela passa de 18 KB e a
+// resposta estoura o limite de cabeçalhos do fetch (UND_ERR_HEADERS_OVERFLOW),
+// por isso a contagem é feita em lotes.
+const IDS_POR_LOTE = 100;
+
+function emLotes<T>(lista: T[], tamanho: number): T[][] {
+  const lotes: T[][] = [];
+  for (let i = 0; i < lista.length; i += tamanho) lotes.push(lista.slice(i, i + tamanho));
+  return lotes;
+}
+
+/** Quantos itens cada documento tem. Devolve `null` se alguma consulta falhar. */
+async function contarItensPorDocumento(ids: string[]): Promise<Map<string, number> | null> {
+  const respostas = await Promise.all(
+    emLotes(ids, IDS_POR_LOTE).map((lote) =>
+      banco().from("documento_itens").select("documento_id").in("documento_id", lote),
+    ),
+  );
+  const totais = new Map<string, number>();
+  for (const resposta of respostas) {
+    if (resposta.error) {
+      console.error("[documentos] Falha ao contar os itens:", resposta.error.message);
+      return null;
+    }
+    for (const item of resposta.data ?? []) {
+      const id = texto(item.documento_id);
+      totais.set(id, (totais.get(id) ?? 0) + 1);
+    }
+  }
+  return totais;
+}
+
 /** Documentos recebidos, os mais novos primeiro. `status` filtra pendentes, baixados ou cancelados. */
 export async function listarDocumentos(
   status?: StatusDocumento,
@@ -93,20 +125,11 @@ export async function listarDocumentos(
   if (linhas.length === 0) return sucesso([]);
 
   const ids = linhas.map((linha) => texto(linha.id));
-  const [itens, nomes] = await Promise.all([
-    banco().from("documento_itens").select("documento_id").in("documento_id", ids),
+  const [totais, nomes] = await Promise.all([
+    contarItensPorDocumento(ids),
     nomesDosUsuarios(linhas.map((l) => texto(l.baixado_por)).filter(Boolean)),
   ]);
-  if (itens.error) {
-    console.error("[documentos] Falha ao contar os itens:", itens.error.message);
-    return falha("Não foi possível carregar os documentos.");
-  }
-
-  const totais = new Map<string, number>();
-  for (const item of itens.data ?? []) {
-    const id = texto(item.documento_id);
-    totais.set(id, (totais.get(id) ?? 0) + 1);
-  }
+  if (!totais) return falha("Não foi possível carregar os documentos.");
 
   return sucesso(
     linhas.map((linha) => mapearDocumento(linha, totais.get(texto(linha.id)) ?? 0, nomes)),

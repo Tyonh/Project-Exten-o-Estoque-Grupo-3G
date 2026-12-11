@@ -131,18 +131,30 @@ export default function DocumentosPage() {
                   className="flex min-h-14 items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 hover:border-marca-300"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-slate-900">{documento.protocolo}</p>
+                    <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                      <span className="whitespace-nowrap font-semibold text-slate-900">{documento.protocolo}</span>
+                      <span className="whitespace-nowrap text-xs font-medium tabular-nums text-slate-700">
+                        {formatarDataHora(documento.criado_em)}
+                      </span>
+                    </p>
                     <p className="truncate text-xs text-slate-500">
-                      {documento.cliente_nome ?? "Sem cliente"} · {documento.total_de_itens} item(ns) ·{" "}
-                      {formatarDataHora(documento.criado_em)}
+                      {documento.cliente_nome ?? "Sem cliente"} · {documento.total_de_itens} item(ns)
+                    </p>
+                    <p className="truncate text-xs text-slate-500">
+                      Vendedor:{" "}
+                      <span className="font-medium text-slate-700">
+                        {documento.solicitante_nome ?? "Não informado"}
+                      </span>
                     </p>
                   </div>
-                  {documento.tipo_documento && <Etiqueta>{documento.tipo_documento}</Etiqueta>}
-                  {documento.status === "pendente" && (
-                    <Etiqueta tom={documento.validado_na_origem ? "sucesso" : "alerta"}>
-                      {documento.validado_na_origem ? "validado" : "aguardando"}
-                    </Etiqueta>
-                  )}
+                  <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-3">
+                    {documento.tipo_documento && <Etiqueta>{documento.tipo_documento}</Etiqueta>}
+                    {documento.status === "pendente" && (
+                      <Etiqueta tom={documento.validado_na_origem ? "sucesso" : "alerta"}>
+                        {documento.validado_na_origem ? "validado" : "aguardando"}
+                      </Etiqueta>
+                    )}
+                  </div>
                   <ChevronRight className="size-4 shrink-0 text-slate-400" aria-hidden />
                 </Link>
               </li>
