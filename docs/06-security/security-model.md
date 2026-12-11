@@ -17,6 +17,7 @@
 | Consultar catálogo, locais, saldos e histórico | não | sim | sim | sim | sim |
 | Cadastrar e editar catálogo e locais | não | não | não | sim | sim |
 | Registrar entrada, saída e transferência | não | não | não | sim | sim |
+| Receber container pela importação (cria e edita produtos e lança entradas) | não | não | não | sim | sim |
 | Confirmar baixa de documento | não | não | não | sim | sim |
 | Abrir e concluir inventário | não | não | não | sim | sim |
 | Criar acessos, transferir contas, desconectar, apagar contas sem histórico e alterar o perfil de usuários | não | não | não | não | sim |

@@ -54,7 +54,7 @@ Toda função começa conferindo quem está chamando. O perfil vem da sessão, n
 | Grupo | Perfis | Pode |
 |---|---|---|
 | Consulta | estoquista, gerente, gerente de estoque, admin | Ler catálogo, locais, saldos, histórico, inventários e documentos |
-| Operação | gerente de estoque, admin | Cadastrar e editar catálogo e locais, movimentar estoque, fazer inventário e dar baixa em documentos |
+| Operação | gerente de estoque, admin | Cadastrar e editar catálogo e locais, movimentar estoque, receber container pela importação, fazer inventário e dar baixa em documentos |
 | Admin | admin | Criar acessos, transferir contas, desconectar, apagar contas sem histórico e alterar o perfil de outros usuários |
 
 O perfil `pendente` e quem não tem sessão não leem nem gravam nada, exceto o próprio perfil. Quem ainda está com a senha provisória também não usa as funções de estoque: o backend só permite ler o próprio perfil e trocar a senha. A tabela completa por ação está em [[security-model]]. Os grupos ficam em `backend/src/cargos.ts`: mudar quem pode o quê é alterar esse arquivo.

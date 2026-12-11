@@ -78,6 +78,14 @@ Regras:
 6. Um documento baixado ou cancelado não pode ser baixado de novo.
 7. Se faltar saldo para qualquer item, nada é baixado.
 
+## Recebimento de container
+
+1. O [[glossario#Recebimento de container (importação)|recebimento]] não cria um jeito novo de mexer no saldo: cada produto vira uma movimentação de entrada comum, no local escolhido.
+2. Produto é identificado pelo código. O que já existe recebe a quantidade; o que não existe é cadastrado antes da entrada, numa família escolhida pela pessoa ou sugerida pela descrição.
+3. Antes de confirmar, a pessoa pode corrigir código, nome, quantidade, família e marca, ou tirar o produto da entrada. Em produto que já existe, mudar nome, família ou marca altera o cadastro dele.
+4. Produto com problema (quantidade inválida, produto novo sem nome, produto desativado) fica de fora.
+5. Toda entrada leva a [[glossario#Referência do recebimento|referência]]. O mesmo produto não entra duas vezes com a mesma referência.
+
 ## Acesso
 
 Perfis e permissões estão em [[security-model]].

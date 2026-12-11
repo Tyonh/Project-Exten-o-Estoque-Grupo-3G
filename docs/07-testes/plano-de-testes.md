@@ -51,7 +51,7 @@ Responsável: frente de banco de dados. **Nunca na primeira vez em produção.**
 O catálogo não traz quantidades: elas nascem de **entradas**, nunca do seed. Cadastre os locais reais (`/locais`) e lance a contagem inicial.
 
 - [ ] Locais reais cadastrados (galpão, setores, módulos) com códigos de etiqueta
-- [ ] Contagem física lançada como entrada em `/movimentacoes/nova`, local por local (para volume grande, usar a importação da Etapa 9 quando existir)
+- [ ] Contagem física lançada como entrada em `/movimentacoes/nova`, local por local (a importação da Etapa 9 é para receber container, não para a contagem inicial)
 - [ ] Amostra de 20 itens conferida na prateleira: saldo do sistema igual ao físico
 - [ ] `/consulta` abre em menos de 3 s no celular com o catálogo inteiro, filtrando por família e marca
 
@@ -146,6 +146,28 @@ A câmera do celular **tem que estar em https**: em `http` o navegador bloqueia 
 | Concluir de novo ou alterar depois de concluído | Recusado |
 | Cancelar | Nenhum saldo muda; não reabre |
 | Estoquista abre as telas | Vê, mas não vê botões de contar, concluir ou cancelar |
+
+- [ ] Todos os cenários
+
+### Importação de container (Etapa 9)
+
+Use a planilha real de um container (ex.: `TABELA NATALINO CONTAINER 1 E 2`, aba FILHAS) e um local de teste.
+
+| Cenário | Esperado |
+|---|---|
+| Enviar o `.xlsx` | Lista as abas; ao trocar de aba, sugere as colunas de código, produto e quantidade |
+| Aba sem coluna de quantidade (ex.: PREÇOS) | Todos os produtos aparecem com problema; nada pode entrar |
+| Conferir | Cada código aparece como já no catálogo, será criado ou com problema; o mesmo código em duas linhas é somado com aviso |
+| Editar a quantidade de um produto | A nova quantidade aparece na lista e é a que entra |
+| Dar nome a um produto novo sem nome (aba MAE) | Deixa de ter problema e passa a "Será criado" |
+| Trocar o código para um que já existe | Passa a "Já no catálogo", com o nome do catálogo |
+| Trocar o código para um que já está na lista | Recusado na edição |
+| Mudar o nome ou a família de um produto que já existe | A lista avisa "Vai atualizar no catálogo"; depois de confirmar, o catálogo mostra o novo dado |
+| Escolher outra família para um produto novo | É criado nessa família, não na sugerida |
+| Tirar um produto da entrada | Não entra; aparece em "Fora da entrada" e pode voltar |
+| Confirmar | Produtos novos criados; uma entrada por código no histórico com `Importação: <referência>`; saldo do local sobe |
+| Confirmar de novo com a mesma referência | Nenhuma entrada nova; o resumo diz quantos já tinham entrado |
+| Estoquista abre `/importacao` | Vê o aviso de que o perfil não dá entrada |
 
 - [ ] Todos os cenários
 

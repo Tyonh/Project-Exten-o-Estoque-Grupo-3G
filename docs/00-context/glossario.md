@@ -53,5 +53,11 @@ O identificador único de um documento de saída. É o que o QR code carrega.
 ## Baixa
 A confirmação de que os itens de um documento de saída deixaram o estoque. Um documento só pode ser baixado uma vez.
 
+## Recebimento de container (importação)
+A entrada no estoque de tudo o que chegou em um container, a partir da planilha que vem com ele. A pessoa confere e pode corrigir cada produto antes de confirmar; produto que não existe é cadastrado. Cada produto vira uma entrada comum.
+
+## Referência do recebimento
+O texto que identifica um recebimento, como o número do container (`Container EITU8206855`). Vai na justificativa das entradas e impede lançar o mesmo produto duas vezes no mesmo recebimento.
+
 ## Perfil (cargo)
 O nível de acesso de um usuário. Ver [[security-model]].
