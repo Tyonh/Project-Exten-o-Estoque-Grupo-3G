@@ -175,6 +175,7 @@ Duração sugerida: uma semana, com um turno e um gerente de estoque.
 | 3 | 29/10/2026 | Claude Code | Cenários da rota `POST /api/documentos` com o banco real: 401, 400, 422, 201, 200 e 409. Em produção, o orçamento `O-20261029-4KNW` foi validado no GEDOC e chegou ao estoque. |
 | 4 | 29/10/2026 | Claude Code | Roteiro automatizado de 25 cenários contra o banco real, com o código do backend e a checagem de sessão trocada por um admin fixo: entrada de saldo, baixa (um item em dois locais, parcial, repetida, simultânea, sem saldo, sem validação), inventário completo e apagar local. **Falta**: login e perfil por tela e os demais cenários de QR no celular (ver a tabela da fase 4). |
 | 4 (celular) | 29/10/2026 | equipe | **A leitura do QR code pela câmera funciona** com o sistema de estoque em produção. Não ficou registrado em quais aparelhos (Android ou iPhone) nem quais cenários da tabela foram repetidos. |
+| 9 | 11/12/2026 | equipe | **Decisão:** a importação da Etapa 9 é o **recebimento de container** pela planilha do fornecedor, não carga de saldo inicial. Cada código vira uma entrada normal (`registrarMovimentacao`) com a justificativa "Importação: <referência>". A decisão da fase 2 (contagem inicial à mão) continua valendo. Leitura da planilha real `TABELA NATALINO CONTAINER 1 E 2` conferida no navegador: aba FILHAS com 69 códigos e 105.774 unidades; aba MAE com os mesmos códigos, quase sem nome. **Falta**: gravar com o banco real. |
 | 5 | | | |
 
 ## Ligações

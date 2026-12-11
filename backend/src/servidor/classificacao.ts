@@ -21,6 +21,13 @@ interface Regra {
 }
 
 export const CATEGORIA_FALLBACK = "Diversos";
+
+/** Características de toda categoria criada a partir da descrição (gerador do catálogo e importação). */
+export const ATRIBUTOS_PADRAO = [
+  { chave: "potencia_w", rotulo: "Potência (W)", tipo: "numero" },
+  { chave: "temperatura_cor_k", rotulo: "Temperatura de cor (K)", tipo: "numero" },
+  { chave: "tensao", rotulo: "Tensão", tipo: "texto" },
+] as const;
 export const FAMILIA_FALLBACK = "Produtos diversos";
 
 // A ordem importa: a primeira regra que casa vence. Natal vem antes de

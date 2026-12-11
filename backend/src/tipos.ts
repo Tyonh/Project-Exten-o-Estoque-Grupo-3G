@@ -218,6 +218,68 @@ export interface AjusteDoInventario {
   saldo_novo: number;
 }
 
+/** Uma linha lida da planilha do container (a tela só lê; quem confere é o backend). */
+export interface LinhaDaPlanilha {
+  /** Número da linha no arquivo, para a pessoa achar a linha na planilha. */
+  linha: number;
+  codigo: string;
+  nome: string;
+  /** Nulo quando a célula está vazia ou não é um número. */
+  quantidade: number | null;
+}
+
+export type SituacaoDaImportacao = "existente" | "novo" | "problema";
+
+/** Um código da planilha depois da conferência (linhas com o mesmo código são somadas). */
+export interface ItemDaImportacao {
+  codigo: string;
+  /** Nome que vai para o catálogo (ou que já está nele). */
+  nome: string;
+  quantidade: number;
+  linhas: number[];
+  situacao: SituacaoDaImportacao;
+  variante_id: string | null;
+  /** Categoria e família onde o produto está (ou vai entrar, se for novo). */
+  categoria: string | null;
+  familia: string | null;
+  /** Família que já existe no catálogo. Nula quando a família sugerida ainda vai ser criada. */
+  familia_id: string | null;
+  marca: string | null;
+  /** Como o produto está hoje no catálogo (só para os que já existem). */
+  catalogo: { nome: string; marca: string | null; familia_id: string } | null;
+  avisos: string[];
+  problema: string | null;
+}
+
+/** Um produto como a pessoa deixou na conferência, pronto para gravar. */
+export interface ItemParaGravar {
+  codigo: string;
+  nome: string;
+  quantidade: number;
+  /** Nula para produto novo usar a família sugerida pela descrição. */
+  familia_id: string | null;
+  marca: string | null;
+}
+
+export interface DadosDaImportacao {
+  /** Identifica o recebimento (ex.: número do container). Evita lançar o mesmo duas vezes. */
+  referencia: string;
+  local_destino_id: string;
+  itens: ItemParaGravar[];
+}
+
+export interface ResultadoDaImportacao {
+  produtos_criados: number;
+  /** Produtos que já existiam e tiveram nome, marca ou família alterados na conferência. */
+  produtos_alterados: number;
+  entradas: number;
+  unidades: number;
+  /** Códigos que já tinham entrada com esta referência e foram pulados. */
+  ja_lancados: number;
+  ignorados: number;
+  falhas: Array<{ codigo: string; erro: string }>;
+}
+
 export interface InventarioDetalhe extends Inventario {
   itens: ItemDoInventario[];
   /** Calculado com o saldo atual, só enquanto o inventário está aberto. */

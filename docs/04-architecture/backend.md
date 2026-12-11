@@ -132,6 +132,16 @@ Dá baixa em um documento de saída. As retiradas dizem de qual local sai cada i
 - Reenviar o mesmo protocolo atualiza o documento enquanto ele estiver `pendente` (o GEDOC reenvia ao validar, com `validado: true`). Documento `baixado` ou `cancelado` nunca é alterado (409).
 - Códigos repetidos no mesmo documento são somados.
 
+### Importação de container (Etapa 9)
+
+Arquivo `backend/src/importacao.ts`. A tela lê a planilha no navegador e manda só as linhas `{ linha, codigo, nome, quantidade }`.
+
+- `prepararImportacao(linhas)` não grava nada. Soma os códigos repetidos, procura cada código em `variantes` e devolve cada um como `existente` (com o cadastro atual em `catalogo`), `novo` (com a categoria, a família e a marca da classificação pela descrição) ou `problema` (quantidade inválida, produto novo sem nome, produto desativado). A tela também a chama com uma linha só, para conferir de novo um produto editado.
+- `gravarImportacao({ referencia, local_destino_id, itens })` recebe os produtos como a pessoa deixou na conferência (`codigo`, `nome`, `quantidade`, `familia_id`, `marca`) e confere tudo de novo. Recusa código repetido e família que não existe. Cria as categorias e famílias sugeridas que faltam (`criarCategoria`, `criarFamilia`) e as variantes novas (`criarVariante`). Em produto que já existia, grava com `editarVariante` o nome, a marca e a família, se mudaram. Depois lança uma entrada por código com `registrarMovimentacao`, cinco de cada vez, com a justificativa `Importação: <referência>`.
+- Códigos com problema ficam de fora. Códigos que já têm entrada com a mesma justificativa são pulados, então confirmar de novo não duplica nada.
+- Cada entrada é uma operação própria: se uma falhar, as outras continuam, e a resposta lista as falhas. Para completar, basta confirmar de novo com a mesma referência.
+- Limite de 3.000 linhas por envio.
+
 ### abrirInventario
 
 - Só pode existir um inventário `aberto` por local. A função confere se já existe um aberto para o local antes de criar.

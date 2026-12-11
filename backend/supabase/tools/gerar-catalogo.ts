@@ -16,6 +16,7 @@ import { DatabaseSync } from "node:sqlite";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  ATRIBUTOS_PADRAO,
   CATEGORIA_FALLBACK,
   classificarProduto,
   lerPreco,
@@ -23,11 +24,6 @@ import {
 } from "../../src/servidor/classificacao.ts";
 
 const TAMANHO_DO_LOTE = 400;
-const ATRIBUTOS_PADRAO = [
-  { chave: "potencia_w", rotulo: "Potência (W)", tipo: "numero" },
-  { chave: "temperatura_cor_k", rotulo: "Temperatura de cor (K)", tipo: "numero" },
-  { chave: "tensao", rotulo: "Tensão", tipo: "texto" },
-];
 
 interface LinhaLegada {
   codigo: string;

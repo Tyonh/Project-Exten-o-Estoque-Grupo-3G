@@ -12,7 +12,7 @@
 | Estoque mínimo | Limite por categoria com exceção por variante, e lista de itens críticos |
 | Inventário | Contagem por local com geração de ajustes |
 | Documentos de saída | Recebimento de pedidos externos e baixa por QR code |
-| Importação | Carga inicial do catálogo por planilha (CSV) |
+| Importação | Recebimento de container pela planilha (.xlsx ou .csv): conferência, cadastro do que falta e entrada no estoque |
 | Interface | Identidade visual, tipografia e acabamento das telas, feitos pela equipe de front-end (ver [[decisions#ADR-13 Divisão do trabalho por frente\|ADR-13]]) |
 
 ## O que fica de fora

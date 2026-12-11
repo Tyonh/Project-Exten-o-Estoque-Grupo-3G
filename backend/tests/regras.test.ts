@@ -14,6 +14,12 @@ import { CARGOS, eAdmin, eCargo, podeConsultar, podeOperar } from "../src/cargos
 import { destinoSeguro } from "../src/destino.ts";
 import { extrairProtocolo, validarPayloadDoGedoc } from "../src/servidor/documento-payload.ts";
 import { calcularAjustes, lerContagem } from "../src/servidor/inventario-regras.ts";
+import {
+  agruparLinhas,
+  justificativaDaImportacao,
+  normalizarCodigoDaPlanilha,
+  validarReferencia,
+} from "../src/servidor/importacao-regras.ts";
 import { motivoParaNaoApagar } from "../src/servidor/locais-regras.ts";
 import { sugerirRetiradas, validarRetiradas, type ItemPedido } from "../src/servidor/retiradas.ts";
 
@@ -341,5 +347,50 @@ describe("baixa de documento", () => {
       validarRetiradas(itens, [{ variante_id: "v1", local_id: "A", quantidade: -1 }], saldoDe).ok,
       false,
     );
+  });
+});
+
+describe("importação do container", () => {
+  it("limpa o código que o Excel guarda como número", () => {
+    assert.equal(normalizarCodigoDaPlanilha(" 51064.0 "), "51064");
+    assert.equal(normalizarCodigoDaPlanilha("50508-1\r\n"), "50508-1");
+    assert.equal(normalizarCodigoDaPlanilha("abc 12"), "ABC12");
+  });
+
+  it("soma o mesmo código em linhas diferentes e avisa", () => {
+    const [item] = agruparLinhas([
+      { linha: 2, codigo: "51022", nome: "BOLA LUZ BRF 280L 50CM", quantidade: 50 },
+      { linha: 9, codigo: "51022.0", nome: "", quantidade: 10 },
+    ]);
+    assert.equal(item.codigo, "51022");
+    assert.equal(item.quantidade, 60);
+    assert.deepEqual(item.linhas, [2, 9]);
+    assert.equal(item.nome, "BOLA LUZ BRF 280L 50CM");
+    assert.equal(item.avisos.length, 1);
+    assert.equal(item.problema, null);
+  });
+
+  it("aponta quantidade vazia, quebrada ou negativa", () => {
+    const itens = agruparLinhas([
+      { linha: 3, codigo: "1001", nome: "A", quantidade: null },
+      { linha: 4, codigo: "1002", nome: "B", quantidade: 2.5 },
+      { linha: 5, codigo: "1003", nome: "C", quantidade: -1 },
+      { linha: 6, codigo: "1004", nome: "D", quantidade: 7 },
+    ]);
+    assert.deepEqual(
+      itens.map((item) => item.problema !== null),
+      [true, true, true, false],
+    );
+  });
+
+  it("ignora linha sem código", () => {
+    assert.equal(agruparLinhas([{ linha: 7, codigo: "  ", nome: "TOTAL", quantidade: 99 }]).length, 0);
+  });
+
+  it("exige referência curta e gera a justificativa da entrada", () => {
+    assert.notEqual(validarReferencia("  "), null);
+    assert.notEqual(validarReferencia("x".repeat(121)), null);
+    assert.equal(validarReferencia("Container EITU8206855"), null);
+    assert.equal(justificativaDaImportacao("  Container   EITU8206855 "), "Importação: Container EITU8206855");
   });
 });

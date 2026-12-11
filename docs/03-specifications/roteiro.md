@@ -58,7 +58,7 @@ Uma mudança que atravessa a fronteira (o banco muda um nome do contrato, a tela
 | [[etapa-6-consulta\|Etapa 6 — Consulta]] | Responder rápido, no celular, "onde está?" e "o que há aqui?". | Em execução |
 | [[etapa-7-inventario\|Etapa 7 — Inventário]] | Contar um local e corrigir as diferenças com registro. | A fazer |
 | [[etapa-8-documentos\|Etapa 8 — Documentos de saída]] | Receber pedidos de outro sistema e dar baixa por QR code. | Em execução (código pronto; falta validar com banco real, ver [[plano-de-testes]]) |
-| [[etapa-9-importacao\|Etapa 9 — Importação]] | Carregar o catálogo inicial a partir de planilha. | A fazer |
+| [[etapa-9-importacao\|Etapa 9 — Importação]] | Receber um container pela planilha: conferir, criar o que falta e dar entrada. | Em execução (código pronto; falta validar com banco real) |
 
 Situações possíveis: **A fazer**, **Em execução**, **Concluída**. Atualize esta tabela quando a etapa mudar.
 

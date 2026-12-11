@@ -50,7 +50,7 @@ Cada requisito tem um código. As tarefas das [[roteiro|etapas]] apontam para es
 - **RF-26** O sistema deve impedir que um documento seja baixado mais de uma vez.
 
 ### Importação
-- **RF-27** Como gerente de estoque, quero carregar o catálogo inicial a partir de uma planilha CSV.
+- **RF-27** Como gerente de estoque, quero receber um container a partir da planilha que chega com ele (código, produto e quantidade): ver os produtos, conferir, e confirmar a entrada no estoque. Produto que já existe recebe a quantidade; produto que não existe é cadastrado antes da entrada.
 
 ## Requisitos não funcionais
 
